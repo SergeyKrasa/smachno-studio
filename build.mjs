@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { sprite, i } from "./src/icons.mjs";
+import { normalizeHtmlForHash, sha256, readManifest, loadIndexNowKey, walkFiles } from "./tools/seo/lib.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(ROOT, "docs");
@@ -708,8 +709,69 @@ articles.forEach(articlePage);
 about();
 notFound();
 
-const urls = ["", "games/chef-challenge/", "recepty/", ...recipes.map((r) => `recepty/${r.slug}/`), "nauka-vkusa/", ...articles.map((a) => `nauka-vkusa/${a.slug}/`), "o-studii/"];
-write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${site.url.replace(/\/$/, "")}/${u}</loc></url>`).join("\n")}\n</urlset>\n`);
-write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${site.url.replace(/\/$/, "")}/sitemap.xml\n`);
+const isoDate = (v) => {
+  if (typeof v === "string" && /^\d{4}-\d{2}-\d{2}/.test(v)) return v.slice(0, 10);
+  const d = v instanceof Date ? v : new Date(v);
+  return d.toISOString().slice(0, 10);
+};
+const latestMtimeDate = (target) => {
+  if (!fs.existsSync(target)) return isoDate(new Date());
+  const st = fs.statSync(target);
+  if (!st.isDirectory()) return isoDate(st.mtime);
+  let latest = st.mtimeMs;
+  for (const f of walkFiles(target)) {
+    const fst = fs.statSync(f);
+    if (fst.mtimeMs > latest) latest = fst.mtimeMs;
+  }
+  return isoDate(new Date(latest));
+};
+const prevManifest = readManifest();
+const baseSiteUrl = site.url.replace(/\/$/, "");
+const staticLastmod = (relHtml, sourcePaths) => {
+  const htmlPath = path.join(OUT, relHtml);
+  const hash = sha256(normalizeHtmlForHash(fs.readFileSync(htmlPath, "utf8")));
+  const route = relHtml === "index.html" ? "" : relHtml.replace(/index\.html$/, "");
+  const prev = prevManifest?.pages?.[`${baseSiteUrl}/${route}`];
+  if (prev && prev.hash === hash && /^\d{4}-\d{2}-\d{2}$/.test(prev.lastmod || "")) {
+    return prev.lastmod;
+  }
+  return sourcePaths.map(latestMtimeDate).sort().at(-1);
+};
+
+const recipeEntries = recipes.map((r) => ({ route: `recepty/${r.slug}/`, lastmod: isoDate(r.updated || r.published) }));
+const articleEntries = articles.map((a) => ({ route: `nauka-vkusa/${a.slug}/`, lastmod: isoDate(a.updated || a.published) }));
+const recipesIndexLastmod = recipeEntries.map((e) => e.lastmod).sort().at(-1) || latestMtimeDate(path.join(ROOT, "content/recipes.json"));
+const scienceIndexLastmod = articleEntries.map((e) => e.lastmod).sort().at(-1) || latestMtimeDate(path.join(ROOT, "content/articles.json"));
+const aboutLastmod = staticLastmod("o-studii/index.html", [path.join(ROOT, "content/site.json")]);
+const gameLastmod = staticLastmod("games/chef-challenge/index.html", [path.join(ROOT, "src/games/chef-challenge")]);
+const homeLastmod = staticLastmod("index.html", [
+  path.join(ROOT, "content/site.json"),
+  path.join(ROOT, "content/videos.json"),
+  path.join(ROOT, "content/recipes.json"),
+  path.join(ROOT, "content/articles.json")
+]);
+const homeCompositeLastmod = [homeLastmod, recipesIndexLastmod, scienceIndexLastmod, gameLastmod].sort().at(-1);
+
+const sitemapEntries = [
+  { route: "", lastmod: homeCompositeLastmod },
+  { route: "games/chef-challenge/", lastmod: gameLastmod },
+  { route: "recepty/", lastmod: recipesIndexLastmod },
+  ...recipeEntries,
+  { route: "nauka-vkusa/", lastmod: scienceIndexLastmod },
+  ...articleEntries,
+  { route: "o-studii/", lastmod: aboutLastmod }
+];
+
+write(
+  "sitemap.xml",
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries.map((e) => `  <url><loc>${baseSiteUrl}/${e.route}</loc><lastmod>${e.lastmod}</lastmod></url>`).join("\n")}\n</urlset>\n`
+);
+write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${baseSiteUrl}/sitemap.xml\n`);
+
+const indexNow = loadIndexNowKey();
+if (indexNow) {
+  fs.writeFileSync(path.join(OUT, `${indexNow.key}.txt`), indexNow.key, { encoding: "utf8" });
+  console.log(`IndexNow key-файл: добавлен в docs/ (длина ${indexNow.key.length}, источник ${indexNow.source})`);
+}
 
 console.log(`Готово: ${recipes.length} ${plural(recipes.length, "рецепт", "рецепта", "рецептов")}, ${articles.length} ${plural(articles.length, "статья", "статьи", "статей")} → docs/`);

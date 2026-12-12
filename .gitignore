@@ -3,3 +3,8 @@ node_modules/
 docs/
 .impeccable/review/
 .impeccable/config.local.json
+.seo-state/
+fornex/*.zip
+*.indexnow.key
+.env
+.env.*

@@ -6,7 +6,11 @@
   "scripts": {
     "build": "node build.mjs",
     "preview": "node build.mjs && npx --yes serve@14.2.4 docs",
-    "photo": "node tools/photo.mjs"
+    "photo": "node tools/photo.mjs",
+    "seo:check": "node tools/seo/check-build.mjs",
+    "seo:pack": "node tools/seo/pack-fornex.mjs",
+    "seo:notify": "node tools/seo/notify-post-publish.mjs",
+    "seo:notify:dry": "node tools/seo/notify-post-publish.mjs --dry-run"
   },
   "devDependencies": {
     "sharp": "0.35.4"
