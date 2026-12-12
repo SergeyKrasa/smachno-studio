@@ -1,0 +1,134 @@
+# Smachno Studio - Production .htaccess for Fornex (Apache 2.4 behind nginx proxy)
+# Pure 7-bit ASCII, UTF-8 without BOM, LF line endings.
+
+DirectoryIndex index.html
+Options -Indexes
+AddDefaultCharset UTF-8
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+RewriteBase /
+
+# ------------------------------------------------------------------------------
+# 1. Specific 301 Redirects (placed BEFORE host/HTTPS rules for single-hop 301)
+# ------------------------------------------------------------------------------
+
+# Legacy pages & WordPress author/home URLs
+RewriteRule ^domashnie-retsepty/?$ https://smachnostudio.com/recepty/ [R=301,L,QSD]
+RewriteRule ^home/?$ https://smachnostudio.com/ [R=301,L,QSD]
+RewriteRule ^author/sm_cri_tor_20_26/?$ https://smachnostudio.com/o-studii/ [R=301,L,QSD]
+
+# ASCII recipe URLs moved under /recepty/
+RewriteRule ^blinchiki-s-krasnoy-ryboy/?$ https://smachnostudio.com/recepty/blinchiki-s-krasnoy-ryboy/ [R=301,L,QSD]
+RewriteRule ^shpinatnyj-rulet-maskarpone-seld/?$ https://smachnostudio.com/recepty/shpinatnyj-rulet-maskarpone-seld/ [R=301,L,QSD]
+RewriteRule ^govyadina-s-ajvoj/?$ https://smachnostudio.com/recepty/govyadina-s-ajvoj/ [R=301,L,QSD]
+RewriteRule ^farshirovannyj-karp/?$ https://smachnostudio.com/recepty/farshirovannyj-karp/ [R=301,L,QSD]
+RewriteRule ^kurinyi-terrin-olivki/?$ https://smachnostudio.com/recepty/kurinyi-terrin-olivki/ [R=301,L,QSD]
+
+# Science articles moved under /nauka-vkusa/
+RewriteRule ^lovushka-vkusa/?$ https://smachnostudio.com/nauka-vkusa/lovushka-vkusa/ [R=301,L,QSD]
+RewriteRule ^ultrapererabotannye-produkty-vred/?$ https://smachnostudio.com/nauka-vkusa/ultrapererabotannye-produkty-vred/ [R=301,L,QSD]
+
+# Transliterated category URL from category-sitemap.xml
+RewriteRule ^category/deserty/?$ https://smachnostudio.com/recepty/?cat=desserts [R=301,L,NE,QSA]
+
+# Cyrillic & Emoji URLs (paired: raw THE_REQUEST %xx [NC] + decoded UTF-8 \xHH)
+# Legacy Cyrillic+Emoji post (zakuska-iz-seledki)
+RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s+/%d0%b7%d0%b0%d0%b1%d1%8b%d1%82%d1%8b%d0%b9-%d1%80%d0%b5%d1%86%d0%b5%d0%bf%d1%82-%d0%b8%d0%b7-%d1%81%d0%b5%d0%bb%d0%b5%d0%b4%d0%ba%d0%b8-%f0%9f%a4%a9-%d0%bf%d0%be%d1%82%d1%80%d1%8f%d1%81%d0%b0%d1%8e/?(?:\?[^\s]*)?\s+HTTP/ [NC]
+RewriteRule ^ https://smachnostudio.com/recepty/zakuska-iz-seledki/ [R=301,L,QSD]
+RewriteRule ^\xD0\xB7\xD0\xB0\xD0\xB1\xD1\x8B\xD1\x82\xD1\x8B\xD0\xB9-\xD1\x80\xD0\xB5\xD1\x86\xD0\xB5\xD0\xBF\xD1\x82-\xD0\xB8\xD0\xB7-\xD1\x81\xD0\xB5\xD0\xBB\xD0\xB5\xD0\xB4\xD0\xBA\xD0\xB8-\xF0\x9F\xA4\xA9-\xD0\xBF\xD0\xBE\xD1\x82\xD1\x80\xD1\x8F\xD1\x81\xD0\xB0\xD1\x8E/?$ https://smachnostudio.com/recepty/zakuska-iz-seledki/ [R=301,L,QSD]
+
+# Legacy Cyrillic post (tvorozhnaya-zapekanka-vkus-detstva)
+RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s+/%d0%bd%d0%b5%d0%b6%d0%bd%d0%b5%d0%b9%d1%88%d0%b0%d1%8f-%d1%82%d0%b2%d0%be%d1%80%d0%be%d0%b6%d0%bd%d0%b0%d1%8f-%d0%b7%d0%b0%d0%bf%d0%b5%d0%ba%d0%b0%d0%bd%d0%ba%d0%b0-%d0%b2%d0%ba%d1%83%d1%81-%d0%b4/?(?:\?[^\s]*)?\s+HTTP/ [NC]
+RewriteRule ^ https://smachnostudio.com/recepty/tvorozhnaya-zapekanka-vkus-detstva/ [R=301,L,QSD]
+RewriteRule ^\xD0\xBD\xD0\xB5\xD0\xB6\xD0\xBD\xD0\xB5\xD0\xB9\xD1\x88\xD0\xB0\xD1\x8F-\xD1\x82\xD0\xB2\xD0\xBE\xD1\x80\xD0\xBE\xD0\xB6\xD0\xBD\xD0\xB0\xD1\x8F-\xD0\xB7\xD0\xB0\xD0\xBF\xD0\xB5\xD0\xBA\xD0\xB0\xD0\xBD\xD0\xBA\xD0\xB0-\xD0\xB2\xD0\xBA\xD1\x83\xD1\x81-\xD0\xB4/?$ https://smachnostudio.com/recepty/tvorozhnaya-zapekanka-vkus-detstva/ [R=301,L,QSD]
+
+# Legacy Cyrillic post (salat-fenhel-apelsin)
+RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s+/%d0%b8%d0%b4%d0%b5%d0%b0%d0%bb%d1%8c%d0%bd%d0%b0%d1%8f-%d0%bf%d0%b0%d1%80%d0%b0-%d0%b8%d0%b7%d1%8b%d1%81%d0%ba%d0%b0%d0%bd%d0%bd%d1%8b%d0%b9-%d1%81%d0%b0%d0%bb%d0%b0%d1%82-%d1%81-%d1%84%d0%b5%d0%bd/?(?:\?[^\s]*)?\s+HTTP/ [NC]
+RewriteRule ^ https://smachnostudio.com/recepty/salat-fenhel-apelsin/ [R=301,L,QSD]
+RewriteRule ^\xD0\xB8\xD0\xB4\xD0\xB5\xD0\xB0\xD0\xBB\xD1\x8C\xD0\xBD\xD0\xB0\xD1\x8F-\xD0\xBF\xD0\xB0\xD1\x80\xD0\xB0-\xD0\xB8\xD0\xB7\xD1\x8B\xD1\x81\xD0\xBA\xD0\xB0\xD0\xBD\xD0\xBD\xD1\x8B\xD0\xB9-\xD1\x81\xD0\xB0\xD0\xBB\xD0\xB0\xD1\x82-\xD1\x81-\xD1\x84\xD0\xB5\xD0\xBD/?$ https://smachnostudio.com/recepty/salat-fenhel-apelsin/ [R=301,L,QSD]
+
+# Legacy Cyrillic post (salat-grusha-vinograd-feta)
+RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s+/%d0%b8%d0%b7%d1%8b%d1%81%d0%ba%d0%b0%d0%bd%d0%bd%d1%8b%d0%b9-%d1%81%d0%b0%d0%bb%d0%b0%d1%82-%d0%b7%d0%b0-5-%d0%bc%d0%b8%d0%bd%d1%83%d1%82-%d0%b3%d1%80%d1%83%d1%88%d0%b0-%d0%b2%d0%b8%d0%bd%d0%be/?(?:\?[^\s]*)?\s+HTTP/ [NC]
+RewriteRule ^ https://smachnostudio.com/recepty/salat-grusha-vinograd-feta/ [R=301,L,QSD]
+RewriteRule ^\xD0\xB8\xD0\xB7\xD1\x8B\xD1\x81\xD0\xBA\xD0\xB0\xD0\xBD\xD0\xBD\xD1\x8B\xD0\xB9-\xD1\x81\xD0\xB0\xD0\xBB\xD0\xB0\xD1\x82-\xD0\xB7\xD0\xB0-5-\xD0\xBC\xD0\xB8\xD0\xBD\xD1\x83\xD1\x82-\xD0\xB3\xD1\x80\xD1\x83\xD1\x88\xD0\xB0-\xD0\xB2\xD0\xB8\xD0\xBD\xD0\xBE/?$ https://smachnostudio.com/recepty/salat-grusha-vinograd-feta/ [R=301,L,QSD]
+
+# Legacy dated Cyrillic URL (/2026/01/12/...) -> /recepty/blinchiki-s-krasnoy-ryboy/
+RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s+/2026/01/12/%d0%ba%d0%be%d1%80%d0%be%d0%bb%d0%b5%d0%b2%d1%81%d0%ba%d0%b8%d0%b5-%d0%b1%d0%bb%d0%b8%d0%bd%d1%87%d0%b8%d0%ba%d0%b8-%d1%81-%d0%ba%d1%80%d0%b0%d1%81%d0%bd%d0%be%d0%b9-%d1%80%d1%8b%d0%b1%d0%be%d0%b9/?(?:\?[^\s]*)?\s+HTTP/ [NC]
+RewriteRule ^ https://smachnostudio.com/recepty/blinchiki-s-krasnoy-ryboy/ [R=301,L,QSD]
+RewriteRule ^2026/01/12/\xD0\xBA\xD0\xBE\xD1\x80\xD0\xBE\xD0\xBB\xD0\xB5\xD0\xB2\xD1\x81\xD0\xBA\xD0\xB8\xD0\xB5-\xD0\xB1\xD0\xBB\xD0\xB8\xD0\xBD\xD1\x87\xD0\xB8\xD0\xBA\xD0\xB8-\xD1\x81-\xD0\xBA\xD1\x80\xD0\xB0\xD1\x81\xD0\xBD\xD0\xBE\xD0\xB9-\xD1\x80\xD1\x8B\xD0\xB1\xD0\xBE\xD0\xB9/?$ https://smachnostudio.com/recepty/blinchiki-s-krasnoy-ryboy/ [R=301,L,QSD]
+
+# Category nauka-vkusa -> /nauka-vkusa/
+RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s+/category/%d0%bd%d0%b0%d1%83%d0%ba%d0%b0-%d0%b2%d0%ba%d1%83%d1%81%d0%b0/?(?:\?[^\s]*)?\s+HTTP/ [NC]
+RewriteRule ^ https://smachnostudio.com/nauka-vkusa/ [R=301,L,QSD]
+RewriteRule ^category/\xD0\xBD\xD0\xB0\xD1\x83\xD0\xBA\xD0\xB0-\xD0\xB2\xD0\xBA\xD1\x83\xD1\x81\xD0\xB0/?$ https://smachnostudio.com/nauka-vkusa/ [R=301,L,QSD]
+
+# Category myasnye-blyuda -> /recepty/?cat=main
+RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s+/category/%d0%bc%d1%8f%d1%81%d0%bd%d1%8b%d0%b5-%d0%b1%d0%bb%d1%8e%d0%b4%d0%b0/?(?:\?[^\s]*)?\s+HTTP/ [NC]
+RewriteRule ^ https://smachnostudio.com/recepty/?cat=main [R=301,L,NE,QSA]
+RewriteRule ^category/\xD0\xBC\xD1\x8F\xD1\x81\xD0\xBD\xD1\x8B\xD0\xB5-\xD0\xB1\xD0\xBB\xD1\x8E\xD0\xB4\xD0\xB0/?$ https://smachnostudio.com/recepty/?cat=main [R=301,L,NE,QSA]
+
+# Category salaty -> /recepty/?cat=salads
+RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s+/category/%d1%81%d0%b0%d0%bb%d0%b0%d1%82%d1%8b/?(?:\?[^\s]*)?\s+HTTP/ [NC]
+RewriteRule ^ https://smachnostudio.com/recepty/?cat=salads [R=301,L,NE,QSA]
+RewriteRule ^category/\xD1\x81\xD0\xB0\xD0\xBB\xD0\xB0\xD1\x82\xD1\x8B/?$ https://smachnostudio.com/recepty/?cat=salads [R=301,L,NE,QSA]
+
+# Category zakuski -> /recepty/?cat=snacks
+RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s+/category/%d0%b7%d0%b0%d0%ba%d1%83%d1%81%d0%ba%d0%b8/?(?:\?[^\s]*)?\s+HTTP/ [NC]
+RewriteRule ^ https://smachnostudio.com/recepty/?cat=snacks [R=301,L,NE,QSA]
+RewriteRule ^category/\xD0\xB7\xD0\xB0\xD0\xBA\xD1\x83\xD1\x81\xD0\xBA\xD0\xB8/?$ https://smachnostudio.com/recepty/?cat=snacks [R=301,L,NE,QSA]
+
+# Category deserty (Cyrillic extra linked from homepage) -> /recepty/?cat=desserts
+RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s+/category/%d0%b4%d0%b5%d1%81%d0%b5%d1%80%d1%82%d1%8b/?(?:\?[^\s]*)?\s+HTTP/ [NC]
+RewriteRule ^ https://smachnostudio.com/recepty/?cat=desserts [R=301,L,NE,QSA]
+RewriteRule ^category/\xD0\xB4\xD0\xB5\xD1\x81\xD0\xB5\xD1\x80\xD1\x82\xD1\x8B/?$ https://smachnostudio.com/recepty/?cat=desserts [R=301,L,NE,QSA]
+
+# Category napitki (extra category, 0 recipes currently) -> /recepty/
+RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s+/category/%d0%bd%d0%b0%d0%bf%d0%b8%d1%82%d0%ba%d0%b8/?(?:\?[^\s]*)?\s+HTTP/ [NC]
+RewriteRule ^ https://smachnostudio.com/recepty/ [R=301,L,QSD]
+RewriteRule ^category/\xD0\xBD\xD0\xB0\xD0\xBF\xD0\xB8\xD1\x82\xD0\xBA\xD0\xB8/?$ https://smachnostudio.com/recepty/ [R=301,L,QSD]
+
+# Old WordPress Rank Math sitemaps -> new sitemap.xml
+RewriteRule ^(?:sitemap_index|post-sitemap|page-sitemap|category-sitemap)\.xml$ https://smachnostudio.com/sitemap.xml [R=301,L,QSD]
+
+# Removed WordPress RSS feeds -> 410 Gone
+RewriteRule ^(?:comments/)?feed/?$ - [G,L]
+
+# ------------------------------------------------------------------------------
+# 2. Canonical Host & Proxy-Safe HTTPS Enforcement
+#    Handles Fornex nginx -> Apache reverse proxy (checks X-Forwarded-Proto).
+# ------------------------------------------------------------------------------
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+RewriteRule ^ https://smachnostudio.com%{REQUEST_URI} [R=301,L,NE]
+
+RewriteCond %{HTTP_HOST} ^www\.smachnostudio\.com$ [NC]
+RewriteRule ^ https://smachnostudio.com%{REQUEST_URI} [R=301,L,NE]
+
+# ------------------------------------------------------------------------------
+# 3. Static Asset Caching & Compression (safe <IfModule> guards)
+# ------------------------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/xml "access plus 1 hour"
+  ExpiresByType text/xml "access plus 1 hour"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/avif "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType audio/mpeg "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(?:css|js|woff2|avif|webp|jpe?g|png|svg|mp3|ogg)$">
+    Header set Cache-Control "public, max-age=31536000"
+  </FilesMatch>
+  <FilesMatch "\.(?:html|xml)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>

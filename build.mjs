@@ -123,7 +123,7 @@ function layout({ depth = 0, title, description, path: pagePath = "", body, curr
   const rel = "../".repeat(depth);
   const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.tagline}`;
   const url = site.url.replace(/\/$/, "") + "/" + pagePath;
-  const ogImage = image ? site.url.replace(/\/$/, "") + "/assets/img/" + image : site.url.replace(/\/$/, "") + "/assets/img/og.jpg";
+  const ogImage = image ? site.url.replace(/\/$/, "") + "/assets/img/" + image : site.url.replace(/\/$/, "") + "/assets/img/logo-800.jpg";
   return `<!doctype html>
 <html lang="ru">
 <head>
@@ -161,7 +161,7 @@ function header(rel, current) {
   const link = (href, label, key) => `<a href="${rel}${href}"${current === key ? ' aria-current="page"' : ""}>${label}</a>`;
   return `<header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="${rel}./" aria-label="${esc(site.name)} — на главную">
+    <a class="brand" href="${rel === "/" ? "/" : rel + "./"}" aria-label="${esc(site.name)} — на главную">
       <img src="${rel}assets/img/logo-160.jpg" alt="" width="52" height="52">
       <span class="brand-name">Smachno Studio<span>студия кулинарных шедевров</span></span>
     </a>
@@ -196,6 +196,7 @@ function footer(rel) {
       <div>
         <h2>Студия</h2>
         <ul><li><a href="${rel}o-studii/">О студии</a></li><li><a href="${rel}nauka-vkusa/">Наука вкуса</a></li>
+          <li><a href="${rel}games/chef-challenge/">Игра Chef’s Challenge</a></li>
           <li><a href="${esc(site.youtube)}" target="_blank" rel="noopener">YouTube-канал</a></li><li><a href="mailto:${esc(site.email)}">Написать нам</a></li></ul>
       </div>
     </div>
@@ -228,8 +229,35 @@ function chips(list) {
   </div>`;
 }
 
+const CLEAN_DISH_THUMBS = new Set([
+  "a-nOhzhKJos",
+  "3LLGzRJq0Lk",
+  "KBqdZoTNIuc",
+  "sixAoiBynj4",
+  "hZq_IBHI2zY",
+  "iNI8hmw4IKA"
+]);
+
+// Отображаемая обложка видео: не изменяет оригиналы в src/img/video/, берёт чистую версию при наличии
+function videoThumb(rel, v, { large = false } = {}) {
+  const file = `${v.id}.jpg`;
+  if (fs.existsSync(path.join(ROOT, "src/img/video-clean", file))) {
+    return `${rel}assets/img/video-clean/${file}`;
+  }
+  if (CLEAN_DISH_THUMBS.has(v.id) && v.recipe) {
+    const w = large && fs.existsSync(path.join(ROOT, "src/img/dishes", `${v.recipe}-1600.jpg`)) ? 1600 : 800;
+    if (fs.existsSync(path.join(ROOT, "src/img/dishes", `${v.recipe}-${w}.jpg`))) {
+      return `${rel}assets/img/dishes/${v.recipe}-${w}.jpg`;
+    }
+  }
+  if (fs.existsSync(path.join(ROOT, "src/img/video", file))) {
+    return `${rel}assets/img/video/${file}`;
+  }
+  return `https://i.ytimg.com/vi/${v.id}/${large ? "hqdefault" : "mqdefault"}.jpg`;
+}
+
 function ytButton(rel, v, { eager = false } = {}) {
-  const thumb = fs.existsSync(path.join(ROOT, "src/img/video", `${v.id}.jpg`)) ? `${rel}assets/img/video/${v.id}.jpg` : `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+  const thumb = videoThumb(rel, v, { large: true });
   return `<button class="yt" type="button" data-id="${v.id}" data-title="${esc(v.title)}" aria-label="Смотреть видео: ${esc(v.title)}">
     <img src="${thumb}" alt="" ${eager ? "" : 'loading="lazy"'} width="1280" height="720">
     <span class="yt-play">${i("play")}</span>
@@ -321,7 +349,7 @@ ${rotation}
       </div>
       <ul class="reel" aria-label="Другие видео">
         ${vids.map((v, k) => `<li><button type="button" data-id="${v.id}" data-title="${esc(v.title)}"${v.recipe ? ` data-recipe="recepty/${v.recipe}/"` : ""} aria-current="${k === 0}">
-          <img src="${fs.existsSync(path.join(ROOT, "src/img/video", `${v.id}.jpg`)) ? `assets/img/video/${v.id}.jpg` : `https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`}" alt="" loading="lazy" width="320" height="180">
+          <img src="${videoThumb(rel, v, { large: false })}" alt="" loading="lazy" width="320" height="180">
           <span>${esc(v.title)}${v.duration ? `<small>${mmss(v.duration)}${v.recipe ? " · рецепт на сайте" : ""}</small>` : ""}</span></button></li>`).join("")}
       </ul>
     </div>
@@ -333,6 +361,26 @@ ${rotation}
 </section>
 
 <div class="on-white enamel-zone">
+  <section class="wrap section game-promo" id="chef-challenge" aria-labelledby="game-promo-title">
+    <div class="game-promo-banner">
+      <div class="game-promo-media">
+        <picture>
+          <source type="image/webp" srcset="assets/img/games/chef-challenge/chef-challenge-hero.webp">
+          <img class="game-promo-img" src="assets/img/games/chef-challenge/chef-challenge-hero.jpg" alt="Chef’s Challenge — сковорода с аппетитным блюдом и летящими ингредиентами" width="1024" height="571" loading="lazy" decoding="async">
+        </picture>
+      </div>
+      <div class="game-promo-scrim" aria-hidden="true"></div>
+      <div class="game-promo-copy">
+        <span class="tag game-promo-tag">Кулинарная игра</span>
+        <h2 id="game-promo-title">Chef’s Challenge</h2>
+        <p class="game-promo-lead">${nbsp("Проверь свои кулинарные способности! Собирай ингредиенты, готовь любимые блюда и проходи уровни.")}</p>
+        <div class="actions">
+          <a class="btn game-promo-cta" href="games/chef-challenge/">${i("cook")}Играть сейчас</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap section" aria-labelledby="science-title">
     <div class="section-head">
       <h2 id="science-title">Наука вкуса и&nbsp;здоровья</h2>

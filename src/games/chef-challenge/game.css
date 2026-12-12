@@ -1,0 +1,2440 @@
+@font-face {
+  font-family: "Prata";
+  src: url("../../assets/fonts/prata-cyrillic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Onest";
+  src: url("../../assets/fonts/onest-cyrillic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --wood-dark: #281206;
+  --wood-mid: #4d2610;
+  --wood-rim: #703b19;
+  --gold-hi: #fff1ba;
+  --gold-mid: #dfa840;
+  --gold-deep: #9b641c;
+  --parchment-top: #fffaf0;
+  --parchment-mid: #f7ead1;
+  --parchment-bot: #eed6ad;
+  --parchment-line: #dec092;
+  --tile-bg-top: #f3dbb8;
+  --tile-bg-bot: #f1d5ae;
+  --ink: #341908;
+  --ink-mid: #5a3418;
+  --ink-mute: #7c5636;
+  --crimson-hi: #cf3522;
+  --crimson-mid: #a41d12;
+  --crimson-deep: #6e0e07;
+  --emerald-hi: #7ec22e;
+  --emerald-mid: #539a16;
+  --emerald-deep: #376c0a;
+  --cream-text: #fff7e2;
+
+  --display: "Prata", Georgia, serif;
+  --sans: "Onest", system-ui, -apple-system, sans-serif;
+
+  --panel-shadow: 0 18px 36px rgba(18, 7, 1, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  --wood-shadow: 0 8px 18px rgba(16, 6, 1, 0.45), inset 0 1px 0 rgba(255, 224, 152, 0.32);
+
+  --r-panel: 20px;
+  --r-tile: 13px;
+  --r-pill: 999px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body.warm-kitchen {
+  min-height: 100dvh;
+  font-family: var(--sans);
+  color: var(--ink);
+  background-color: #291509;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.kitchen-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: url("../../assets/img/games/chef-challenge/kitchen-bg.webp") center center / cover no-repeat;
+  filter: brightness(1.09) contrast(1.03) saturate(1.06);
+  pointer-events: none;
+}
+
+.kitchen-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 78% 70% at 50% 52%, rgba(255, 222, 152, 0.08) 0%, rgba(22, 9, 2, 0.28) 100%),
+    linear-gradient(180deg, rgba(22, 9, 2, 0.24) 0%, rgba(22, 9, 2, 0.02) 26%, rgba(22, 9, 2, 0.05) 82%, rgba(22, 9, 2, 0.28) 100%);
+  pointer-events: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: clamp(7px, 1.1vh, 13px) clamp(12px, 1.8vw, 24px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(6px, 0.95vh, 12px);
+  height: 100dvh;
+}
+
+/* ── Деревянно-золотые капсулы и панели пергамента ── */
+.wood-pill {
+  background: linear-gradient(180deg, #5d3116 0%, #3d1d0a 56%, #281105 100%);
+  border: 2px solid #9c6a2d;
+  border-radius: var(--r-pill);
+  box-shadow: var(--wood-shadow);
+  color: var(--cream-text);
+}
+
+.parchment-panel {
+  position: relative;
+  background:
+    radial-gradient(ellipse 85% 70% at 50% 35%, rgba(255, 253, 246, 0.55) 0%, rgba(235, 206, 158, 0.16) 72%, rgba(198, 152, 92, 0.24) 100%),
+    linear-gradient(180deg, var(--parchment-top) 0%, var(--parchment-mid) 68%, var(--parchment-bot) 100%);
+  border: 3px solid #592a0e;
+  border-radius: var(--r-panel);
+  box-shadow:
+    var(--panel-shadow),
+    0 0 0 2px #c7923f inset,
+    0 0 0 4px rgba(107, 56, 24, 0.22) inset;
+  color: var(--ink);
+}
+
+.parchment-panel::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 13px;
+  border: 1px solid rgba(154, 108, 48, 0.34);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M2 14 C2 6 6 2 14 2 M5 9 C7 5 11 4 17 4 M2 2 L7 7' fill='none' stroke='%239b6d34' stroke-width='1.3' stroke-linecap='round' opacity='0.52'/%3E%3Ccircle cx='3.5' cy='3.5' r='1.3' fill='%239b6d34' opacity='0.55'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cg transform='scale(-1,1) translate(-26,0)'%3E%3Cpath d='M2 14 C2 6 6 2 14 2 M5 9 C7 5 11 4 17 4 M2 2 L7 7' fill='none' stroke='%239b6d34' stroke-width='1.3' stroke-linecap='round' opacity='0.52'/%3E%3Ccircle cx='3.5' cy='3.5' r='1.3' fill='%239b6d34' opacity='0.55'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cg transform='scale(1,-1) translate(0,-26)'%3E%3Cpath d='M2 14 C2 6 6 2 14 2 M5 9 C7 5 11 4 17 4 M2 2 L7 7' fill='none' stroke='%239b6d34' stroke-width='1.3' stroke-linecap='round' opacity='0.52'/%3E%3Ccircle cx='3.5' cy='3.5' r='1.3' fill='%239b6d34' opacity='0.55'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cg transform='scale(-1,-1) translate(-26,-26)'%3E%3Cpath d='M2 14 C2 6 6 2 14 2 M5 9 C7 5 11 4 17 4 M2 2 L7 7' fill='none' stroke='%239b6d34' stroke-width='1.3' stroke-linecap='round' opacity='0.52'/%3E%3Ccircle cx='3.5' cy='3.5' r='1.3' fill='%239b6d34' opacity='0.55'/%3E%3C/g%3E%3C/svg%3E");
+  background-position: top 3px left 3px, top 3px right 3px, bottom 3px left 3px, bottom 3px right 3px;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.parchment-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Верхняя панель ── */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.logo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  flex: 0 0 auto;
+  transition: transform 0.16s ease;
+}
+
+.logo-badge:hover {
+  transform: translateY(-1px);
+}
+
+.studio-seal {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-mid);
+  box-shadow: 0 4px 12px rgba(18, 8, 2, 0.5);
+  overflow: hidden;
+  flex: 0 0 auto;
+  background: #132a77;
+}
+
+.studio-seal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.chef-crest {
+  height: 46px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 4px 10px rgba(16, 6, 1, 0.55));
+}
+
+.levels-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  flex: 0 1 auto;
+}
+
+.level-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 224, 154, 0.35);
+  background: rgba(255, 245, 220, 0.08);
+  color: #f0d7ac;
+  font: 700 0.8rem/1 var(--sans);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: default;
+  transition: transform 0.15s ease;
+}
+
+.level-dot.is-active {
+  background: linear-gradient(180deg, var(--emerald-hi) 0%, var(--emerald-mid) 70%, var(--emerald-deep) 100%);
+  border-color: var(--gold-hi);
+  color: #ffffff;
+  transform: scale(1.1);
+  box-shadow: 0 0 0 2px rgba(255, 228, 146, 0.72), 0 3px 10px rgba(20, 8, 2, 0.5);
+}
+
+.level-dot.is-done {
+  background: rgba(126, 194, 46, 0.25);
+  border-color: #93ce4f;
+  color: #e4ffb8;
+}
+
+.level-dot.is-locked {
+  opacity: 0.72;
+}
+
+.score-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 13px;
+  font-size: clamp(0.84rem, 0.96vw, 0.94rem);
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.top-stars, .card-stars, .modal-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.star-svg {
+  width: 21px;
+  height: 21px;
+  display: block;
+}
+
+.modal-stars .star-svg {
+  width: 34px;
+  height: 34px;
+}
+
+.top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.wood-circle-btn {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid #9c6a2d;
+  background: linear-gradient(180deg, #5d3116 0%, #3d1d0a 56%, #281105 100%);
+  color: var(--gold-hi);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: var(--wood-shadow);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.wood-circle-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+.wood-circle-btn[aria-pressed="false"] {
+  opacity: 0.72;
+  color: #bfa582;
+}
+
+.wood-circle-btn[aria-pressed="false"]::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: #ff6c52;
+  transform: rotate(-38deg);
+}
+
+.wood-circle-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* ── Игровая сетка (Desktop 100% zoom) ── */
+.game-layout {
+  display: grid;
+  grid-template-columns: clamp(232px, 20.5vw, 310px) minmax(0, 1fr) clamp(232px, 20.5vw, 296px);
+  gap: clamp(10px, 1.3vw, 18px);
+  align-items: stretch;
+  min-height: 0;
+}
+
+.task-panel {
+  padding: clamp(10px, 1.35vh, 16px) clamp(12px, 1.3vw, 18px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 0.85vh, 11px);
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.task-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+}
+
+.level-plaque {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 22px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid #9f7036;
+  background: linear-gradient(180deg, #f8ecd5 0%, #e4c696 100%);
+  color: #3d1d09;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 5px rgba(58, 28, 8, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.level-plaque::before,
+.level-plaque::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: radial-gradient(circle at 35% 35%, #fff5ca 0%, #b57c2d 65%, #663d12 100%);
+  box-shadow: 0 0 0 0.5px rgba(74, 42, 12, 0.5);
+}
+
+.level-plaque::before {
+  left: 8px;
+}
+
+.level-plaque::after {
+  right: 8px;
+}
+
+.dish-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.04rem, 1.42vw, 1.32rem);
+  line-height: 1.15;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.dish-frame {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  max-height: clamp(118px, 21vh, 184px);
+  border-radius: 14px;
+  border: 2.5px solid #6b3818;
+  background: linear-gradient(180deg, #fffdf8 0%, #f1dcb8 100%);
+  padding: 4px;
+  box-shadow:
+    0 8px 16px rgba(48, 20, 4, 0.25),
+    0 0 0 1px #c7923f inset,
+    inset 0 1px 0 rgba(255, 255, 255, 0.86);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+
+.dish-frame.is-square {
+  aspect-ratio: 4 / 3;
+}
+
+.dish-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 9px;
+}
+
+.panel-divider {
+  display: block;
+  width: 86%;
+  height: 12px;
+  margin: 0 auto;
+  color: #a47536;
+  flex: 0 0 auto;
+}
+
+.panel-footer-emblem {
+  margin-top: auto;
+  padding-top: 6px;
+  display: grid;
+  place-items: center;
+  color: #9c723b;
+  opacity: 0.24;
+  flex: 0 0 auto;
+  pointer-events: none;
+}
+
+.task-body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(5px, 0.75vh, 8px);
+}
+
+.crimson-ribbon {
+  position: relative;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 22px 5px 15px;
+  border-radius: 7px 3px 3px 7px;
+  border: 1.5px solid #590a04;
+  background: linear-gradient(180deg, var(--crimson-hi) 0%, var(--crimson-mid) 62%, var(--crimson-deep) 100%);
+  color: #fff8e4;
+  font-family: var(--display);
+  font-size: 0.88rem;
+  box-shadow: inset 0 1px 0 rgba(255, 218, 186, 0.5);
+  filter: drop-shadow(0 3px 6px rgba(42, 12, 4, 0.28));
+}
+
+.crimson-ribbon:not(.is-center) {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%);
+}
+
+.crimson-ribbon.is-center {
+  align-self: center;
+  border-radius: var(--r-pill);
+  padding: 4px 24px 5px;
+  margin: 0 14px;
+  z-index: 1;
+}
+
+.crimson-ribbon.is-center::before,
+.crimson-ribbon.is-center::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 22px;
+  transform: translateY(-42%);
+  background: linear-gradient(180deg, #98190e 0%, #5e0b05 100%);
+  border: 1px solid #490702;
+  z-index: -1;
+}
+
+.crimson-ribbon.is-center::before {
+  left: -13px;
+  clip-path: polygon(100% 0, 0 0, 32% 50%, 0 100%, 100% 100%);
+}
+
+.crimson-ribbon.is-center::after {
+  right: -13px;
+  clip-path: polygon(0 0, 100% 0, 68% 50%, 100% 100%, 0 100%);
+}
+
+.task-copy {
+  margin: 0;
+  font-size: clamp(0.8rem, 0.9vw, 0.89rem);
+  line-height: 1.42;
+  color: var(--ink);
+}
+
+.task-vessel-note {
+  margin: 0;
+  font-size: clamp(0.73rem, 0.8vw, 0.79rem);
+  line-height: 1.35;
+  color: var(--ink-mute);
+  padding-top: 6px;
+  border-top: 1px solid var(--parchment-line);
+}
+
+/* ── Центральное поле 6×6 на открытой деревянной столешнице ── */
+.board-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3px, 0.6vh, 6px);
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+
+.board {
+  position: relative;
+  width: min(100%, calc(100dvh - 158px), 690px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  padding: clamp(6px, 0.9vh, 10px);
+  border-radius: clamp(16px, 1.8vw, 22px);
+  /* Сквозь прозрачный центр 3×3 просвечивает тёплый солнечный стол, лёгкий ореол по периметру удерживает сетку */
+  background: radial-gradient(circle at 50% 50%, rgba(255, 210, 130, 0) 32%, rgba(44, 18, 6, 0.28) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 224, 152, 0.24);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+  gap: clamp(5px, 0.78vh, 9px);
+  align-content: stretch;
+  justify-content: stretch;
+}
+
+.tile {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  padding: 3px;
+  border-radius: var(--r-tile);
+  border: 2px solid #b68756;
+  background: linear-gradient(180deg, var(--tile-bg-top) 0%, var(--tile-bg-bot) 100%);
+  box-shadow:
+    0 5px 12px rgba(22, 9, 1, 0.42),
+    inset 0 1px 0 rgba(255, 250, 240, 0.85),
+    inset 0 -2px 4px rgba(154, 102, 50, 0.14);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.17s cubic-bezier(0.22, 0.68, 0.36, 1), box-shadow 0.17s ease, border-color 0.17s ease, opacity 0.22s ease;
+}
+
+.tile:hover:not(.added) {
+  transform: translateY(-2.5px) scale(1.03);
+  border-color: #ebc266;
+  box-shadow: 0 9px 18px rgba(18, 7, 1, 0.46), 0 0 0 1.5px rgba(255, 224, 144, 0.72);
+  z-index: 4;
+}
+
+.tile:active:not(.added) {
+  transform: translateY(1px) scale(0.985);
+  box-shadow: 0 3px 8px rgba(18, 7, 1, 0.44);
+}
+
+.tile.pending {
+  border-color: #63aa20;
+  box-shadow: 0 0 0 3px #ffe285, 0 12px 24px rgba(18, 7, 1, 0.55);
+  transform: translateY(-2px) scale(1.055);
+  z-index: 5;
+}
+
+.tile.added {
+  opacity: 0.32;
+  cursor: default;
+  box-shadow: 0 2px 5px rgba(22, 9, 1, 0.2);
+  transform: scale(0.95);
+}
+
+.tile.added img {
+  filter: sepia(0.25) saturate(0.6) brightness(0.88);
+}
+
+.tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  border-radius: 9px;
+}
+
+/* ── Живая центральная салатница 3×3 ── */
+.vessel {
+  grid-column: 3 / span 3;
+  grid-row: 3 / span 3;
+  position: relative;
+  z-index: 3;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  display: block;
+  touch-action: manipulation;
+  transition: transform 0.24s cubic-bezier(0.22, 0.68, 0.36, 1), filter 0.2s ease;
+}
+
+.vessel:hover {
+  transform: scale(1.02);
+}
+
+.vessel.is-drop-target {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 18px rgba(255, 224, 122, 0.68));
+}
+
+.vessel.is-receiving-bowl {
+  animation: bowlWeightedSettle 0.38s cubic-bezier(0.22, 0.68, 0.36, 1);
+}
+
+.vessel.is-tossing-bowl {
+  animation: bowlTossDance 0.92s cubic-bezier(0.25, 0.6, 0.35, 1);
+}
+
+.vessel-back,
+.vessel-front,
+.vessel-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.vessel-back {
+  z-index: 1;
+}
+
+.vessel-interior {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+  /* Внутреннее пространство стеклянной чаши (сверху ободок, снизу глубокая кривая дна) */
+  clip-path: ellipse(43% 34% at 50% 51%);
+}
+
+.vessel-front {
+  z-index: 4;
+}
+
+.vessel-fx {
+  z-index: 5;
+  overflow: visible;
+}
+
+.vessel-back svg,
+.vessel-front svg,
+.vessel-back img,
+.vessel-front img,
+.vessel-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.vessel.is-cooking {
+  animation: bowlWeightedSettle 0.9s cubic-bezier(0.22, 0.68, 0.36, 1);
+}
+
+/* Слои превращения и готового блюда внутри посуды */
+.vessel-cooked-dish {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.92);
+  filter: blur(5px) saturate(1.08);
+  transition: opacity 0.88s cubic-bezier(0.22, 0.68, 0.24, 1), transform 0.92s cubic-bezier(0.22, 0.68, 0.24, 1), filter 0.88s ease;
+}
+
+.vessel-cooked-dish .cooked-dish-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.vessel-cooked-dish.is-revealing {
+  animation: cookedDishBloom 0.96s cubic-bezier(0.22, 0.68, 0.24, 1) forwards;
+}
+
+.vessel-cooked-dish.is-visible {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0px) saturate(1.04) contrast(1.02);
+}
+
+.vessel-cooked-dish .cooked-dish-sheen {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0) 32%, rgba(255, 248, 214, 0.44) 48%, rgba(255, 255, 255, 0) 64%);
+  opacity: 0;
+  transform: translateX(-46%);
+  pointer-events: none;
+}
+
+.vessel-cooked-dish.is-revealing .cooked-dish-sheen {
+  animation: cookedSheenSweep 1.05s 0.25s ease-out forwards;
+}
+
+.vessel-interior:has(.vessel-cooked-dish.is-visible) .bowl-inner-depth {
+  opacity: 0.26;
+  transition: opacity 0.6s ease;
+}
+
+.vessel-interior:has(.vessel-cooked-dish.is-visible) .bowl-oil-sheen,
+.vessel-interior:has(.vessel-cooked-dish.is-visible) .bowl-herb-layer,
+.vessel-interior:has(.vessel-cooked-dish.is-visible) .liquid-submerge-veil {
+  opacity: 0 !important;
+  transition: opacity 0.55s ease;
+}
+
+.vessel-contents {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 0.55s ease, opacity 0.72s ease, filter 0.72s ease;
+}
+
+.vessel-contents.is-morphing-raw {
+  opacity: 0;
+  transform: scale(0.88);
+  filter: blur(4px) brightness(0.96);
+}
+
+.vessel-contents.is-morphed-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.vessel-contents.is-tossing {
+  animation: saladContentsToss 0.88s cubic-bezier(0.22, 0.68, 0.36, 1);
+}
+
+.bowl-inner-depth {
+  position: absolute;
+  inset: 18% 10% 15% 10%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 60%, rgba(42, 18, 4, 0.02) 46%, rgba(36, 15, 4, 0.22) 84%, rgba(28, 12, 3, 0.36) 100%);
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.bowl-inner-depth.is-active {
+  opacity: 1;
+}
+
+.bowl-food,
+.bowl-food-accent {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 5px 8px rgba(28, 12, 2, 0.44));
+  transition: transform 0.32s cubic-bezier(0.22, 0.68, 0.36, 1);
+  pointer-events: none;
+}
+
+.bowl-food img,
+.bowl-food-accent img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transform: scaleX(var(--flip, 1));
+}
+
+.bowl-food.z-1,
+.bowl-food-accent.z-1 {
+  filter: brightness(0.91) saturate(0.98) drop-shadow(0 4px 7px rgba(24, 10, 2, 0.46));
+}
+
+.bowl-food.z-2,
+.bowl-food-accent.z-2 {
+  filter: brightness(0.97) contrast(1.02) drop-shadow(0 5px 8px rgba(24, 10, 2, 0.45));
+}
+
+.bowl-food.z-3,
+.bowl-food-accent.z-3 {
+  filter: brightness(1.01) contrast(1.04) drop-shadow(0 6px 9px rgba(22, 9, 2, 0.46));
+}
+
+.bowl-food.z-4,
+.bowl-food-accent.z-4 {
+  filter: brightness(1.04) contrast(1.05) drop-shadow(0 7px 11px rgba(18, 8, 1, 0.52));
+}
+
+.bowl-food.is-landing,
+.bowl-food-accent.is-landing {
+  animation: foodNestleIntoBowl 0.42s cubic-bezier(0.22, 0.68, 0.36, 1);
+}
+
+.bowl-food.is-jostled {
+  transform: translate(calc(-50% + var(--jx, 0px)), calc(-50% + var(--jy, 3px))) rotate(calc(var(--rot, 0deg) + 3deg)) scale(0.98);
+}
+
+/* Золотистый масляный глянец и капельки света после добавления оливкового масла */
+.bowl-oil-sheen {
+  position: absolute;
+  inset: 22% 14% 24% 14%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 44% 40%, rgba(255, 224, 96, 0.24) 0%, rgba(226, 174, 34, 0.14) 50%, rgba(226, 174, 34, 0) 78%);
+  opacity: 0;
+  transform: scale(0.75);
+  transition: opacity 0.48s ease, transform 0.55s ease;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.bowl-oil-sheen.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.bowl-oil-sheen .oil-glint {
+  position: absolute;
+  width: 9px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%, rgba(255, 255, 246, 0.94) 0%, rgba(255, 232, 128, 0.52) 55%, rgba(255, 232, 128, 0) 100%);
+  box-shadow: 0 0 4px rgba(255, 238, 152, 0.45);
+}
+
+/* Россыпь сушёного орегано поверх салата */
+.bowl-herb-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  z-index: 7;
+  pointer-events: none;
+}
+
+.bowl-herb-layer.is-active {
+  opacity: 1;
+}
+
+.bowl-herb-layer i {
+  position: absolute;
+  border-radius: 40%;
+  background: #4e6b27;
+  box-shadow: 0 1px 1px rgba(24, 12, 2, 0.48);
+}
+
+/* Летящая вырезка по плавной параболической дуге */
+.fly-cutout {
+  position: fixed;
+  z-index: 1200;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 14px 20px rgba(24, 10, 2, 0.48));
+  will-change: left, top, width, height, transform;
+}
+
+.fly-cutout img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Физическая струя оливкового масла / уксуса и сыпь орегано */
+.fx-pour-stream {
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  width: 120px;
+  height: 120px;
+  transform: translateX(-50%);
+  animation: fxPourAnim 0.72s ease-out forwards;
+}
+
+.fx-pour-stream svg {
+  width: 100%;
+  height: 100%;
+}
+
+.fx-herb-fall {
+  position: absolute;
+  inset: 0;
+}
+
+.fx-herb-fall span {
+  position: absolute;
+  width: 4px;
+  height: 3px;
+  border-radius: 40%;
+  background: #517025;
+  animation: fxHerbDrift 0.68s ease-out forwards;
+}
+
+.fx-bowl-air {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 72px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 246, 214, 0.65);
+  transform: translate(-50%, -50%) scale(0.35);
+  animation: fxBowlAir 0.44s ease-out forwards;
+}
+
+.fx-liquid-ripple {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: 84px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 240, 198, 0.72);
+  transform: translate(-50%, -50%) scale(0.35);
+  animation: fxBowlAir 0.66s ease-out forwards;
+}
+
+.fx-sizzle-ring {
+  position: absolute;
+  left: 50%;
+  top: 49%;
+  width: 96px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 224, 134, 0.38) 0%, rgba(255, 196, 86, 0) 70%);
+  transform: translate(-50%, -50%) scale(0.4);
+  animation: fxBowlAir 0.56s ease-out forwards;
+}
+
+.fx-herb-fall.is-spice span {
+  background: #d9a048;
+}
+
+/* ── Реалистичные поверхности приготовления внутри посуды (Уровни 2–10) ── */
+.vessel-surface {
+  position: absolute;
+  z-index: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.vessel-surface.is-filled {
+  opacity: 1;
+}
+
+.vessel-surface .liquid-body {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 44% 38%,
+    var(--surf-top, rgba(240, 175, 68, 0.94)) 0%,
+    var(--surf-mid, rgba(210, 118, 28, 0.96)) 64%,
+    var(--surf-edge, rgba(136, 62, 12, 0.98)) 100%
+  );
+  box-shadow: inset 0 2px 10px rgba(32, 10, 2, 0.28), inset 0 -2px 8px rgba(255, 228, 170, 0.2);
+}
+
+.vessel-surface.kind-kazan-sizzle .liquid-body,
+.vessel-surface.kind-roast-braise .liquid-body {
+  opacity: calc(0.45 + var(--cook-intensity, 0.3) * 0.52);
+}
+
+.vessel-surface .liquid-sheen {
+  position: absolute;
+  inset: 14% 18% 36% 14%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 36% 42%, var(--surf-hi, rgba(255, 236, 178, 0.5)) 0%, rgba(255, 236, 178, 0) 72%);
+  transform-origin: center;
+}
+
+.vessel-surface.is-simmering .liquid-sheen {
+  animation: liquidSheenDrift 3.6s ease-in-out infinite;
+}
+
+.vessel-surface .simmer-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.vessel-surface.is-simmering .simmer-layer {
+  opacity: calc(0.32 + var(--cook-intensity, 0.3) * 0.68);
+}
+
+.vessel-surface .simmer-bubble {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0.35);
+  background: radial-gradient(circle at 35% 32%, rgba(255, 250, 236, 0.85) 0%, var(--bubble-col, rgba(255, 218, 134, 0.62)) 58%, rgba(255, 200, 120, 0) 100%);
+  border: 0.8px solid rgba(255, 248, 228, 0.52);
+  animation: simmerPop 2.4s ease-in-out infinite;
+}
+
+/* Мягкий полупрозрачный пар над горячими блюдами */
+.ambient-steam-layer {
+  position: absolute;
+  inset: -14% 0 28% 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.ambient-steam-layer.is-active {
+  opacity: var(--steam-opacity, 0.52);
+}
+
+.steam-wisp {
+  position: absolute;
+  width: 34px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 60%, rgba(255, 250, 240, 0.44) 0%, rgba(255, 248, 234, 0.16) 52%, rgba(255, 248, 234, 0) 100%);
+  filter: blur(5px);
+  transform: translate(-50%, 0);
+  animation: steamRiseSlow 3.8s ease-in-out infinite;
+}
+
+.vessel-surface.kind-soup-simmer .liquid-sheen {
+  background:
+    radial-gradient(ellipse at 36% 42%, var(--surf-hi, rgba(255, 240, 192, 0.56)) 0%, rgba(255, 240, 192, 0) 68%),
+    radial-gradient(ellipse at 52% 52%, rgba(255, 246, 214, 0.22) 14%, rgba(255, 246, 214, 0) 32%, rgba(255, 246, 214, 0.16) 46%, rgba(255, 246, 214, 0) 66%);
+}
+
+/* Полупрозрачный слой бульона/подливы для естественного полупогружения продуктов */
+.liquid-submerge-veil {
+  position: absolute;
+  z-index: 3;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse 86% 64% at 50% 68%,
+    rgba(255, 255, 255, 0) 18%,
+    var(--veil-col, rgba(210, 118, 28, 0.85)) 78%,
+    var(--veil-col, rgba(210, 118, 28, 0.92)) 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.liquid-submerge-veil.is-active {
+  opacity: 0.42;
+}
+
+/* Уровень 4 (пицца на тесте): органический томатный соус, расплавленный сыр и румянец */
+.vessel-surface.kind-pizza-stone {
+  opacity: 1;
+}
+
+.pizza-sauce-spread,
+.pizza-cheese-melt,
+.pizza-baked-finish {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.48s ease, transform 0.48s ease;
+}
+
+.pizza-sauce-spread {
+  background:
+    radial-gradient(ellipse at 42% 40%, rgba(232, 82, 46, 0.48) 0%, rgba(202, 42, 22, 0.16) 36%, rgba(164, 24, 12, 0) 62%),
+    radial-gradient(ellipse at 50% 50%, #cc361f 0%, #b52714 58%, rgba(154, 28, 12, 0.72) 84%, rgba(128, 20, 8, 0) 97%);
+  box-shadow: inset 0 2px 8px rgba(88, 12, 4, 0.25);
+  transform: scale(0.84);
+}
+
+.vessel-surface.has-sauce .pizza-sauce-spread {
+  opacity: 0.92;
+  transform: scale(1);
+}
+
+.pizza-cheese-melt {
+  inset: 8%;
+  background: radial-gradient(ellipse at 48% 45%, rgba(255, 245, 206, 0.72) 0%, rgba(246, 214, 126, 0.45) 56%, rgba(246, 214, 126, 0) 92%);
+}
+
+.vessel-surface.has-cheese .pizza-cheese-melt {
+  opacity: 0.88;
+}
+
+.pizza-baked-finish {
+  background: radial-gradient(ellipse at 50% 50%, rgba(255, 198, 72, 0.25) 0%, rgba(212, 114, 24, 0.36) 72%, rgba(154, 62, 10, 0) 98%);
+}
+
+.vessel-surface.is-baked .pizza-baked-finish {
+  opacity: 1;
+}
+
+/* Уровень 9 (яблочный пирог в рифлёной форме): тесто и румяная корочка */
+.vessel-surface.kind-pie-mould {
+  opacity: 1;
+}
+
+.pie-batter-bed,
+.pie-baked-glaze {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.pie-batter-bed {
+  background: radial-gradient(ellipse at 45% 42%, rgba(252, 226, 152, 0.94) 0%, rgba(232, 186, 94, 0.96) 72%, rgba(184, 126, 42, 0.95) 100%);
+  box-shadow: inset 0 2px 8px rgba(72, 38, 6, 0.24);
+}
+
+.vessel-surface.has-batter .pie-batter-bed {
+  opacity: 1;
+}
+
+.pie-baked-glaze {
+  background: radial-gradient(ellipse at 46% 42%, rgba(234, 154, 58, 0.85) 0%, rgba(186, 98, 22, 0.88) 72%, rgba(134, 58, 10, 0.9) 100%);
+}
+
+.vessel-surface.kind-pie-mould.is-baked .pie-baked-glaze {
+  opacity: 1;
+}
+
+.fx-bowl-warm-glow {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 220px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 224, 134, 0.56) 0%, rgba(255, 224, 134, 0) 72%);
+  transform: translate(-50%, -50%);
+  animation: fxWarmGlow 0.92s ease-out forwards;
+}
+
+.pending-cue {
+  min-height: 19px;
+  font-size: clamp(0.76rem, 0.88vw, 0.86rem);
+  font-weight: 600;
+  color: #fff6dc;
+  text-align: center;
+  text-shadow: 0 2px 6px rgba(18, 6, 1, 0.88);
+}
+
+/* ── Правая колонка ── */
+.right-col {
+  display: grid;
+  grid-template-rows: minmax(0, 1.15fr) minmax(min-content, 0.85fr);
+  gap: clamp(8px, 1.15vh, 13px);
+  height: 100%;
+  min-height: 0;
+}
+
+.selected-card {
+  padding: clamp(10px, 1.25vh, 15px) clamp(11px, 1.15vw, 15px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.selected-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  flex: 0 0 auto;
+}
+
+.card-heading {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(0.98rem, 1.2vw, 1.14rem);
+  color: var(--ink);
+}
+
+.selected-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  overflow-y: auto;
+  align-content: start;
+  padding: 7px;
+  border-radius: 13px;
+  border: 1px solid rgba(176, 132, 78, 0.34);
+  background: rgba(154, 102, 46, 0.08);
+  box-shadow: inset 0 2px 5px rgba(84, 42, 10, 0.08);
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.selected-empty {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  font-size: 0.83rem;
+  line-height: 1.4;
+  color: var(--ink-mute);
+  text-align: center;
+}
+
+.selected-mini {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  border: 1.5px solid #b88754;
+  background: linear-gradient(180deg, var(--tile-bg-top) 0%, var(--tile-bg-bot) 100%);
+  padding: 2px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 5px rgba(42, 18, 4, 0.16);
+}
+
+.selected-mini img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 7px;
+}
+
+/* Маленькая зелёная галочка в углу миниатюры (без счёта) */
+.selected-mini::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff;
+  background: var(--emerald-mid);
+  box-shadow: 0 1px 3px rgba(18, 8, 1, 0.35);
+}
+
+.selected-mini::before {
+  content: "";
+  position: absolute;
+  top: 0px;
+  right: 1px;
+  width: 6px;
+  height: 3.5px;
+  border-left: 1.8px solid #ffffff;
+  border-bottom: 1.8px solid #ffffff;
+  transform: rotate(-45deg);
+  z-index: 2;
+}
+
+.action-card {
+  padding: clamp(12px, 1.45vh, 16px) clamp(11px, 1.15vw, 15px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(6px, 0.85vh, 10px);
+  text-align: center;
+}
+
+.card-stars {
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.card-stars .star-svg {
+  width: 24px;
+  height: 24px;
+}
+
+.card-stars .star-svg:nth-child(2) {
+  transform: translateY(-4px) scale(1.12);
+}
+
+.side-body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.side-status {
+  margin: 0;
+  font-size: clamp(0.79rem, 0.88vw, 0.87rem);
+  line-height: 1.35;
+  color: var(--ink-mid);
+}
+
+.side-dish-preview {
+  width: 100%;
+  max-width: 132px;
+  aspect-ratio: 3 / 2;
+  border-radius: 10px;
+  border: 2px solid #8a5624;
+  background: #f5e7ce;
+  padding: 2px;
+  overflow: hidden;
+}
+
+.side-dish-preview.is-square {
+  aspect-ratio: 1 / 1;
+  max-width: 104px;
+}
+
+.side-dish-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.side-points {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--emerald-deep);
+}
+
+/* ── Фирменные кнопки ── */
+.emerald-btn,
+.gold-btn,
+.wood-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-pill);
+  font: 700 0.95rem/1 var(--sans);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+}
+
+.emerald-btn {
+  border: 2px solid #1e4203;
+  background: linear-gradient(180deg, #8ed13a 0%, var(--emerald-mid) 56%, #2f6206 100%);
+  color: #ffffff;
+  box-shadow:
+    0 3.5px 0 #1b3a03,
+    0 9px 18px rgba(18, 7, 1, 0.38),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.56),
+    inset 0 -1.5px 0 rgba(20, 48, 4, 0.36);
+  text-shadow: 0 1px 2px rgba(20, 48, 4, 0.65);
+}
+
+.gold-btn {
+  border: 2px solid #6b3b09;
+  background: linear-gradient(180deg, var(--gold-hi) 0%, var(--gold-mid) 65%, #be7f22 100%);
+  color: #2f1505;
+  box-shadow: 0 3px 0 #5b3107, 0 6px 14px rgba(18, 7, 1, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.wood-btn {
+  border: 2px solid #9c6a2d;
+  background: linear-gradient(180deg, #5d3116 0%, #3d1d0a 56%, #281105 100%);
+  color: var(--cream-text);
+  box-shadow: 0 3px 0 #1d0c03;
+}
+
+.emerald-btn:hover,
+.gold-btn:hover,
+.wood-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.emerald-btn:active,
+.gold-btn:active,
+.wood-btn:active {
+  transform: translateY(1.5px);
+}
+
+.done-btn {
+  width: 100%;
+  height: 44px;
+  font-size: 1rem;
+}
+
+.done-btn:disabled,
+.done-btn[data-mode="cooking"] {
+  cursor: wait;
+  border-color: #6b3b09;
+  background: linear-gradient(180deg, #f3c668 0%, #d4902a 60%, #a56414 100%);
+  color: #2f1505;
+  box-shadow: 0 2px 0 #5b3107, 0 6px 14px rgba(18, 7, 1, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  text-shadow: none;
+  filter: none;
+  transform: none;
+}
+
+.side-status.is-cooking-status {
+  font-weight: 600;
+  color: #6a2f0c;
+  animation: cookStatusPulse 1.3s ease-in-out infinite;
+}
+
+/* ── Нижняя панель ── */
+.bottombar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bottom-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 35px;
+  padding: 0 13px;
+  font: 600 0.83rem/1 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.nav-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+.nav-btn svg {
+  width: 15px;
+  height: 15px;
+  color: var(--gold-hi);
+}
+
+.summary-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 14px;
+  font-size: 0.84rem;
+}
+
+.summary-sep {
+  color: rgba(255, 224, 154, 0.45);
+}
+
+.summary-pill svg {
+  width: 16px;
+  height: 16px;
+  color: var(--gold-hi);
+}
+
+/* ── Подсказка и перетаскивание ── */
+.tooltip {
+  position: fixed;
+  z-index: 1500;
+  padding: 6px 13px;
+  border-radius: var(--r-pill);
+  border: 2px solid #8a5624;
+  background: linear-gradient(180deg, #fffaf0 0%, #f5e2c0 100%);
+  color: var(--ink);
+  font: 700 0.84rem/1.2 var(--sans);
+  box-shadow: 0 10px 22px rgba(18, 7, 1, 0.5);
+  transform: translate(-50%, -100%) scale(0.94);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+.tooltip.show {
+  opacity: 1;
+  transform: translate(-50%, -100%) scale(1);
+}
+
+.drag-ghost {
+  position: fixed;
+  z-index: 1400;
+  width: 78px;
+  height: 78px;
+  padding: 3px;
+  border-radius: 14px;
+  border: 2px solid #ffd778;
+  background: linear-gradient(180deg, var(--tile-bg-top) 0%, var(--tile-bg-bot) 100%);
+  box-shadow: 0 16px 28px rgba(18, 7, 1, 0.55);
+  transform: translate(-50%, -50%) scale(1.06);
+  pointer-events: none;
+}
+
+.drag-ghost img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* ── Модальные окна ── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  padding: 16px;
+  background: rgba(24, 10, 2, 0.72);
+  backdrop-filter: blur(5px);
+  display: none;
+  place-items: center;
+}
+
+.overlay.show {
+  display: grid;
+}
+
+.modal-card {
+  width: min(100%, 490px);
+  max-height: min(92dvh, 780px);
+  overflow-y: auto;
+  padding: 22px 24px;
+  border-radius: 22px;
+  border: 3px solid #6b3818;
+  background: linear-gradient(180deg, var(--parchment-top) 0%, var(--parchment-mid) 68%, var(--parchment-bot) 100%);
+  box-shadow: 0 26px 56px rgba(12, 4, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.modal-card.is-wide {
+  width: min(100%, 660px);
+}
+
+.modal-card h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.38rem, 2.2vw, 1.82rem);
+  color: var(--ink);
+}
+
+.modal-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.48;
+  color: var(--ink-mid);
+}
+
+.welcome-banner {
+  width: 100%;
+  max-width: 470px;
+  aspect-ratio: 1376 / 768;
+  border-radius: 14px;
+  border: 2.5px solid #8a5624;
+  background: #f5e7ce;
+  overflow: hidden;
+}
+
+.welcome-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.rules-list {
+  margin: 0;
+  padding: 12px 16px 12px 30px;
+  border-radius: 14px;
+  border: 1.5px solid var(--parchment-line);
+  background: rgba(255, 252, 244, 0.72);
+  text-align: left;
+  display: grid;
+  gap: 6px;
+  font-size: 0.87rem;
+  line-height: 1.42;
+  color: var(--ink);
+}
+
+.local-save-note {
+  font-size: 0.78rem !important;
+  color: var(--ink-mute) !important;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.modal-primary,
+.modal-secondary {
+  min-height: 44px;
+  padding: 0 20px;
+}
+
+.sad-face-wrap {
+  width: 84px;
+  height: 84px;
+}
+
+.sad-face-wrap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.error-phrase {
+  font-family: var(--display) !important;
+  font-size: 1.35rem !important;
+  color: var(--ink) !important;
+}
+
+.modal-dish-wrap {
+  width: min(100%, 260px);
+  aspect-ratio: 3 / 2;
+  border-radius: 14px;
+  border: 2.5px solid #8a5624;
+  background: #f5e7ce;
+  padding: 4px;
+  box-shadow: 0 8px 18px rgba(42, 18, 4, 0.24);
+}
+
+.modal-dish-wrap.is-square {
+  aspect-ratio: 1 / 1;
+  max-width: 210px;
+}
+
+.modal-dish-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 9px;
+}
+
+.modal-points {
+  font-weight: 700 !important;
+  font-size: 1.18rem !important;
+  color: var(--emerald-deep) !important;
+}
+
+.modal-attempt-note {
+  font-size: 0.84rem !important;
+  color: var(--ink-mute) !important;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.stats-cell {
+  padding: 12px 8px;
+  border-radius: 14px;
+  border: 1.5px solid var(--parchment-line);
+  background: rgba(255, 252, 244, 0.78);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stats-cell strong {
+  font-family: var(--display);
+  font-size: 1.28rem;
+  color: var(--ink);
+}
+
+.stats-cell span {
+  font-size: 0.78rem;
+  color: var(--ink-mute);
+}
+
+.finale-gallery {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+.finale-thumb {
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  border: 1.5px solid #8a5624;
+  background: #f5e7ce;
+  padding: 3px;
+  overflow: hidden;
+}
+
+.finale-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.global-banner {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1.5px solid #b58d58;
+  background: rgba(255, 250, 236, 0.85);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.global-banner strong {
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.global-banner span {
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--ink-mid);
+}
+
+.stats-box {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stats-box h3 {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-mid);
+}
+
+.settings-row {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--parchment-line);
+  background: rgba(255, 252, 244, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.toggle-pill {
+  min-width: 68px;
+  height: 34px;
+  border-radius: var(--r-pill);
+  border: 2px solid #234704;
+  background: var(--emerald-mid);
+  color: #ffffff;
+  font: 700 0.84rem/1 var(--sans);
+  cursor: pointer;
+}
+
+.toggle-pill[aria-pressed="false"] {
+  border-color: #9c7a52;
+  background: #e5d2b3;
+  color: var(--ink-mute);
+}
+
+/* ── Focus-visible ── */
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #ffe488;
+  outline-offset: 2px;
+}
+
+/* ── Реалистичные анимации ── */
+@keyframes bowlWeightedSettle {
+  0% { transform: scale(1) translateY(0); }
+  36% { transform: scale(1.024, 0.976) translateY(2px); }
+  74% { transform: scale(0.992, 1.008) translateY(-1px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+@keyframes bowlTossDance {
+  0% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-7px) rotate(-1.4deg) scale(1.02); }
+  58% { transform: translateY(-4px) rotate(1.4deg) scale(1.02); }
+  100% { transform: translateY(0) rotate(0deg) scale(1); }
+}
+
+@keyframes saladContentsToss {
+  0% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-12%) scale(1.05, 0.96) rotate(-3deg); }
+  65% { transform: translateY(-6%) scale(1.03) rotate(2deg); }
+  100% { transform: translateY(0) scale(1) rotate(0deg); }
+}
+
+@keyframes foodNestleIntoBowl {
+  0% { transform: translate(-50%, -68%) rotate(calc(var(--rot, 0deg) - 6deg)) scale(1.08); opacity: 0.72; }
+  62% { transform: translate(-50%, -48%) rotate(calc(var(--rot, 0deg) + 2deg)) scale(0.96); opacity: 1; }
+  100% { transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(1); opacity: 1; }
+}
+
+@keyframes fxPourAnim {
+  0% { opacity: 0; transform: translateX(-50%) translateY(-10px) scaleY(0.4); }
+  25% { opacity: 1; transform: translateX(-50%) translateY(0) scaleY(1); }
+  80% { opacity: 0.9; transform: translateX(-50%) translateY(4px) scaleY(1); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(10px) scaleY(0.8); }
+}
+
+@keyframes fxHerbDrift {
+  0% { opacity: 0; transform: translateY(-14px) rotate(0deg); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(58px) rotate(120deg); }
+}
+
+@keyframes fxBowlAir {
+  0% { opacity: 0.85; transform: translate(-50%, -50%) scale(0.35); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.55); }
+}
+
+@keyframes fxWarmGlow {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+  45% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.28); }
+}
+
+@keyframes liquidSheenDrift {
+  0%, 100% { transform: scale(1) translate(0, 0); opacity: 0.72; }
+  50% { transform: scale(1.05, 0.96) translate(3px, 1.5px); opacity: 0.95; }
+}
+
+@keyframes simmerPop {
+  0% { transform: translate(-50%, -50%) scale(0.25); opacity: 0; }
+  35% { opacity: 0.88; }
+  78% { transform: translate(-50%, -56%) scale(1.2); opacity: 0.72; }
+  100% { transform: translate(-50%, -62%) scale(1.45); opacity: 0; }
+}
+
+@keyframes steamRiseSlow {
+  0% { transform: translate(-50%, 14px) scaleX(0.85); opacity: 0; }
+  30% { opacity: 0.65; }
+  75% { opacity: 0.28; }
+  100% { transform: translate(-46%, -42px) scaleX(1.25); opacity: 0; }
+}
+
+@keyframes cookStatusPulse {
+  0%, 100% { opacity: 0.84; }
+  50% { opacity: 1; }
+}
+
+@keyframes cookedDishBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.88);
+    filter: blur(7px) saturate(1.14) brightness(1.06);
+  }
+  58% {
+    opacity: 0.94;
+    transform: scale(1.018);
+    filter: blur(1.2px) saturate(1.08) brightness(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px) saturate(1.04) contrast(1.02);
+  }
+}
+
+@keyframes cookedSheenSweep {
+  0% { opacity: 0; transform: translateX(-52%) rotate(10deg); }
+  32% { opacity: 0.78; }
+  100% { opacity: 0; transform: translateX(58%) rotate(10deg); }
+}
+
+@keyframes cookBoilBubbleRise {
+  0% { transform: translate(-50%, -40%) scale(0.28); opacity: 0; }
+  30% { opacity: 0.92; }
+  72% { transform: translate(-48%, -92%) scale(1.25); opacity: 0.85; }
+  100% { transform: translate(-50%, -115%) scale(1.48); opacity: 0; }
+}
+
+@keyframes cookSteamPlumeRise {
+  0% { transform: translate(-50%, 16px) scale(calc(var(--sc, 1) * 0.72)); opacity: 0; }
+  25% { opacity: 0.78; }
+  72% { opacity: 0.42; }
+  100% { transform: translate(-44%, -76px) scale(calc(var(--sc, 1) * 1.38)); opacity: 0; }
+}
+
+@keyframes cookLiquidChurnWave {
+  0% { transform: translate(-50%, -50%) scale(0.45); opacity: 0.88; }
+  100% { transform: translate(-50%, -50%) scale(1.42); opacity: 0; }
+}
+
+@keyframes cookKazanSparkFly {
+  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+  22% { opacity: 0.95; }
+  100% { transform: translate(calc(-50% + var(--sx, 12px)), calc(-50% + var(--sy, -22px))) scale(1.1); opacity: 0; }
+}
+
+@keyframes cookOvenHeatWave {
+  0% { transform: translateY(10px) scaleY(0.7); opacity: 0; }
+  35% { opacity: 0.72; }
+  100% { transform: translateY(-48px) scaleY(1.25); opacity: 0; }
+}
+
+@keyframes cookOvenPulse {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.86); }
+  38% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.03); }
+  76% { opacity: 0.76; transform: translate(-50%, -50%) scale(1.08); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.12); }
+}
+
+@keyframes cookBrownWaveSweep {
+  0% { opacity: 0; transform: scale(0.72); }
+  42% { opacity: 0.85; }
+  100% { opacity: 0; transform: scale(1.06); }
+}
+
+@keyframes cookBakeMoteFloat {
+  0% { transform: translate(-50%, -50%) scale(0.35); opacity: 0; }
+  28% { opacity: 0.9; }
+  100% { transform: translate(-45%, calc(-50% - 28px)) scale(1.2); opacity: 0; }
+}
+
+@keyframes cookSaladBowlGreek {
+  0% { transform: translateY(0) rotate(0deg) scale(1); }
+  18% { transform: translateY(-10px) rotate(-2.2deg) scale(1.025); }
+  38% { transform: translateY(-3px) rotate(1.8deg) scale(1.015); }
+  58% { transform: translateY(-9px) rotate(-1.6deg) scale(1.025); }
+  78% { transform: translateY(-2px) rotate(1.1deg) scale(1.01); }
+  100% { transform: translateY(0) rotate(0deg) scale(1); }
+}
+
+@keyframes cookSaladBowlOlivier {
+  0% { transform: rotate(0deg) scale(1); }
+  22% { transform: rotate(-2.4deg) scale(1.02); }
+  50% { transform: rotate(2.6deg) scale(1.025); }
+  76% { transform: rotate(-1.4deg) scale(1.01); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes cookSaladBowlCrab {
+  0% { transform: translateY(0) scale(1); }
+  24% { transform: translateY(-11px) scale(1.03, 0.97); }
+  48% { transform: translateY(1px) scale(0.99, 1.02); }
+  72% { transform: translateY(-8px) scale(1.025, 0.98); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes cookRawPieceDance {
+  0% {
+    transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(1);
+  }
+  28% {
+    transform: translate(calc(-50% + var(--tx, 6px)), calc(-50% + var(--ty, -12px))) rotate(calc(var(--rot, 0deg) + var(--trot, 14deg))) scale(1.06);
+  }
+  58% {
+    transform: translate(calc(-50% - var(--tx, 6px) * 0.65), calc(-50% - 6px)) rotate(calc(var(--rot, 0deg) - var(--trot, 12deg) * 0.7)) scale(0.98);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(1);
+  }
+}
+
+@keyframes cookFreshSparkle {
+  0% { transform: translate(-50%, -50%) scale(0) rotate(0deg); opacity: 0; }
+  45% { transform: translate(-50%, -50%) scale(1.15) rotate(35deg); opacity: 0.95; }
+  100% { transform: translate(-50%, -50%) scale(0.35) rotate(85deg); opacity: 0; }
+}
+
+@keyframes cookPotSimmerBody {
+  0%, 100% { transform: translateY(0) scale(1); }
+  25% { transform: translateY(-2px) scale(1.012, 0.99); }
+  50% { transform: translateY(1px) scale(0.994, 1.008); }
+  75% { transform: translateY(-1.5px) scale(1.01, 0.992); }
+}
+
+/* Классы 10 тематических стадий приготовления */
+.fx-cook-node {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.vessel.is-cooking-active.cook-soup-pumpkin-cream,
+.vessel.is-cooking-active.cook-soup-borscht-boil,
+.vessel.is-cooking-active.cook-braise-roast-stew,
+.vessel.is-cooking-active.cook-braise-cabbage-simmer,
+.vessel.is-cooking-active.cook-kazan-plov-steam {
+  animation: cookPotSimmerBody 0.56s ease-in-out 4;
+}
+
+.vessel.is-cooking-active.cook-salad-greek-toss {
+  animation: cookSaladBowlGreek 1.15s cubic-bezier(0.24, 0.68, 0.3, 1) 2;
+}
+
+.vessel.is-cooking-active.cook-salad-olivier-fold {
+  animation: cookSaladBowlOlivier 1.1s ease-in-out 2;
+}
+
+.vessel.is-cooking-active.cook-salad-crab-fluff {
+  animation: cookSaladBowlCrab 1.1s cubic-bezier(0.24, 0.68, 0.3, 1) 2;
+}
+
+.vessel-interior.cook-salad-greek-toss .bowl-food,
+.vessel-interior.cook-salad-greek-toss .bowl-food-accent,
+.vessel-interior.cook-salad-olivier-fold .bowl-food,
+.vessel-interior.cook-salad-olivier-fold .bowl-food-accent,
+.vessel-interior.cook-salad-crab-fluff .bowl-food,
+.vessel-interior.cook-salad-crab-fluff .bowl-food-accent {
+  animation: cookRawPieceDance 1.05s var(--tdelay, 0ms) cubic-bezier(0.22, 0.68, 0.34, 1) 2;
+}
+
+.vessel-interior .vessel-contents.is-morphing-raw,
+.vessel-interior .vessel-contents.is-morphing-raw .bowl-food,
+.vessel-interior .vessel-contents.is-morphing-raw .bowl-food-accent {
+  animation: none;
+}
+
+.vessel-interior.cook-soup-pumpkin-cream .vessel-contents,
+.vessel-interior.cook-soup-borscht-boil .vessel-contents,
+.vessel-interior.cook-braise-roast-stew .vessel-contents,
+.vessel-interior.cook-braise-cabbage-simmer .vessel-contents,
+.vessel-interior.cook-kazan-plov-steam .vessel-contents {
+  animation: cookPotSimmerBody 0.48s ease-in-out 4;
+}
+
+.vessel-interior.cook-oven-pizza-bake .vessel-contents.is-morphing-raw,
+.vessel-interior.cook-oven-pie-bake .vessel-contents.is-morphing-raw {
+  filter: sepia(0.32) saturate(1.22) brightness(0.95) blur(3px);
+  transform: scale(0.96);
+}
+
+/* Супы и борщ: активное кипение и пар */
+.fx-boil-burst .fx-liquid-churn {
+  position: absolute;
+  left: 50%;
+  top: 41%;
+  width: 58%;
+  height: 24%;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 240, 198, 0.72);
+  animation: cookLiquidChurnWave 1.1s ease-out infinite;
+}
+
+.fx-boil-burst .fx-liquid-churn.delay-2 {
+  animation-delay: 0.55s;
+}
+
+.fx-boil-burst.is-borscht .fx-liquid-churn {
+  border-color: rgba(255, 196, 206, 0.78);
+}
+
+.fx-boil-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 246, 0.95) 0%, rgba(255, 224, 148, 0.85) 60%, rgba(236, 158, 52, 0.25) 100%);
+  border: 1px solid rgba(255, 248, 224, 0.72);
+  box-shadow: 0 2px 5px rgba(84, 34, 6, 0.3);
+  animation: cookBoilBubbleRise 0.78s ease-out infinite;
+}
+
+.fx-boil-burst.is-borscht .fx-boil-dot {
+  background: radial-gradient(circle at 35% 30%, rgba(255, 240, 242, 0.95) 0%, rgba(234, 84, 102, 0.88) 62%, rgba(140, 18, 36, 0.35) 100%);
+  border-color: rgba(255, 214, 220, 0.75);
+}
+
+.fx-steam-plume-wisp {
+  position: absolute;
+  width: 44px;
+  height: 76px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 62%, rgba(255, 252, 244, 0.68) 0%, rgba(255, 248, 236, 0.28) 54%, rgba(255, 248, 236, 0) 100%);
+  filter: blur(6px);
+  animation: cookSteamPlumeRise 1.65s ease-out infinite;
+}
+
+.fx-cook-steam-plume.is-tall .fx-steam-plume-wisp {
+  height: 92px;
+  width: 50px;
+  background: radial-gradient(ellipse at 50% 62%, rgba(255, 252, 248, 0.74) 0%, rgba(255, 244, 240, 0.3) 56%, rgba(255, 248, 236, 0) 100%);
+}
+
+.fx-borscht-herb-flecks i {
+  position: absolute;
+  width: 6px;
+  height: 4px;
+  border-radius: 40%;
+  background: #3d7b22;
+  opacity: 0.82;
+  animation: cookBakeMoteFloat 1.5s ease-out infinite;
+}
+
+/* Казан (Плов): горячее шкворчание, искры специй и густой пар */
+.fx-kazan-sizzle-burst .fx-kazan-wave {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 66%;
+  height: 34%;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 216, 118, 0.76);
+  animation: cookLiquidChurnWave 0.95s ease-out infinite;
+}
+
+.fx-kazan-sizzle-burst .fx-kazan-wave.delay-2 {
+  animation-delay: 0.45s;
+}
+
+.fx-kazan-heat-bed {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 68%;
+  height: 36%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 198, 72, 0.42) 0%, rgba(220, 114, 24, 0.14) 60%, rgba(220, 114, 24, 0) 85%);
+  animation: cookOvenPulse 2.4s ease-in-out forwards;
+}
+
+.fx-kazan-sparks .fx-spark {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: cookKazanSparkFly 0.85s ease-out infinite;
+}
+
+.fx-kazan-sparks .fx-spark.is-barberry { background: #a81c24; }
+.fx-kazan-sparks .fx-spark.is-oil { background: #ffd868; box-shadow: 0 0 6px rgba(255, 216, 104, 0.8); }
+.fx-kazan-sparks .fx-spark.is-cumin { background: #c48828; }
+
+/* Жаркое и Голубцы: томление в подливе */
+.fx-braise-hearth {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 64%;
+  height: 34%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 168, 78, 0.34) 0%, rgba(196, 74, 22, 0) 76%);
+  animation: cookOvenPulse 2.4s ease-in-out forwards;
+}
+
+.fx-braise-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 244, 214, 0.92) 0%, rgba(208, 122, 54, 0.82) 65%, rgba(120, 48, 14, 0.25) 100%);
+  border: 1px solid rgba(255, 228, 184, 0.68);
+  animation: cookBoilBubbleRise 0.95s ease-in-out infinite;
+}
+
+.fx-braise-burst.is-cabbage .fx-braise-dot {
+  background: radial-gradient(circle at 35% 30%, rgba(255, 248, 240, 0.94) 0%, rgba(236, 118, 74, 0.84) 64%, rgba(162, 48, 24, 0.25) 100%);
+}
+
+/* Выпекание: пицца на камне и яблочный пирог */
+.fx-oven-heat-halo .fx-oven-ring {
+  position: absolute;
+  left: 50%;
+  top: 53%;
+  width: 78%;
+  height: 52%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 198, 74, 0.42) 0%, rgba(235, 104, 24, 0.3) 56%, rgba(192, 62, 12, 0) 84%);
+  animation: cookOvenPulse 2.5s ease-in-out forwards;
+}
+
+.fx-oven-heat-halo.is-pie .fx-oven-ring {
+  top: 57%;
+  background: radial-gradient(ellipse, rgba(255, 212, 110, 0.45) 0%, rgba(212, 118, 24, 0.3) 58%, rgba(154, 68, 12, 0) 86%);
+}
+
+.fx-crust-brown-wave {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 72%;
+  height: 46%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 6px solid rgba(226, 134, 34, 0.56);
+  box-shadow: 0 0 26px rgba(242, 148, 38, 0.52);
+  animation: cookBrownWaveSweep 1.6s 0.45s ease-out forwards;
+}
+
+.fx-heat-line {
+  position: absolute;
+  width: 14px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 224, 128, 0) 0%, rgba(255, 198, 92, 0.54) 50%, rgba(255, 224, 128, 0) 100%);
+  filter: blur(4px);
+  animation: cookOvenHeatWave 1.35s ease-in-out infinite;
+}
+
+.fx-bake-mote {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: cookBakeMoteFloat 1.25s ease-out infinite;
+}
+
+.fx-bake-mote.is-cheese {
+  background: radial-gradient(circle, #fff8d6 0%, #f2bd48 100%);
+  box-shadow: 0 0 5px rgba(255, 224, 132, 0.72);
+}
+
+.fx-bake-mote.is-cinnamon {
+  background: radial-gradient(circle, #f5cb78 0%, #9b4f18 100%);
+}
+
+/* Салаты: перемешивание, масляно-кремовый глянец и свежее сияние */
+.fx-salad-finish .fx-dressing-wave {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 66%;
+  height: 40%;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 232, 134, 0.72);
+  animation: cookLiquidChurnWave 1.15s 0.25s ease-out 2;
+}
+
+.fx-salad-finish.salad-olivier-fold .fx-dressing-wave,
+.fx-salad-finish.salad-crab-fluff .fx-dressing-wave {
+  border-color: rgba(255, 248, 224, 0.78);
+}
+
+.fx-fresh-sparkle {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: radial-gradient(circle, #ffffff 0%, rgba(255, 246, 194, 0.9) 34%, rgba(255, 246, 194, 0) 74%);
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  animation: cookFreshSparkle 0.95s ease-out forwards;
+}
+
+/* ── Адаптивный режим (планшет и мобильный экран ≤ 960px) ── */
+@media (max-width: 960px) {
+  .app {
+    height: auto;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 10px 18px;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .logo-badge {
+    order: 1;
+  }
+
+  .chef-crest {
+    height: 40px;
+  }
+
+  .studio-seal {
+    width: 32px;
+    height: 32px;
+  }
+
+  .top-actions {
+    order: 2;
+    margin-left: auto;
+    gap: 5px;
+  }
+
+  .wood-circle-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .levels-bar {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    padding: 4px 8px;
+  }
+
+  .level-dot {
+    width: 26px;
+    height: 26px;
+    font-size: 0.74rem;
+  }
+
+  .score-pill {
+    order: 4;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .game-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .task-panel {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 12px;
+    row-gap: 4px;
+    padding: 10px 12px;
+    overflow: visible;
+  }
+
+  .dish-frame {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    aspect-ratio: 3 / 2;
+    max-height: 82px;
+    align-self: start;
+  }
+
+  .dish-frame.is-square {
+    aspect-ratio: 1 / 1;
+    max-height: 100px;
+  }
+
+  .task-head {
+    grid-column: 2;
+    grid-row: 1;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .task-body {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .task-panel .panel-divider {
+    display: none;
+  }
+
+  .board {
+    width: min(100%, 440px);
+    padding: 6px;
+    gap: 5px;
+    border-radius: 16px;
+  }
+
+  .tile {
+    border-radius: 9px;
+    border-width: 1.5px;
+    padding: 2px;
+  }
+
+  .right-col {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    gap: 10px;
+  }
+
+  .selected-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    max-height: 140px;
+  }
+
+  .finale-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bottombar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bottom-left {
+    justify-content: center;
+  }
+
+  .summary-pill {
+    justify-content: center;
+  }
+}
+
+@media (max-height: 820px), (max-width: 960px) {
+  .panel-footer-emblem {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
